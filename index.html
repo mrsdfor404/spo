@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الإلكترونيات | مسابقة الخصم الحصري</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts لتصميم عربي أنيق وعصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        /* تأثير زجاجي أنيق للبطاقات */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* تأثير توهج ذهبي */
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+        /* تأثير انتقال سلس */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-900">
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-wide text-white leading-none">متجر النخبة للإلكترونيات</h1>
+                    <p class="text-[11px] sm:text-xs text-amber-400 font-semibold mt-0.5">عروض حصرية ومسابقة التحدي</p>
+                </div>
+            </div>
+            <button onclick="openQuizModal(products[0].id)" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition transform active:scale-95 shadow-lg">
+                <i class="fa-solid fa-trophy"></i>
+                <span>ابدأ المسابقة الآن</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <main class="flex-grow">
+        <section class="max-w-6xl mx-auto px-4 pt-8 pb-6 sm:pt-12 sm:pb-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-bold mb-5">
+                <i class="fa-solid fa-gift text-amber-400"></i>
+                <span>الكمية محدودة جداً — الأسبقية لمن يلتقط الكود!</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight mb-4">
+                جاوب على <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-amber-400 to-blue-400">5 أسئلة سهلة</span><br>
+                واحصل على خصم فوري!
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-7 leading-relaxed">
+                اختر المنتج الذي ترغب به من العروض أدناه، أجب بشكل صحيح على 4 أسئلة على الأقل من أصل 5 (صح أو غلط)، والتقط صورة لكود الخصم لتستلم طلبك من المحل بالسعر المخفّض.
+            </p>
+            <button onclick="scrollToProducts()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl transition transform hover:-translate-y-0.5 active:scale-95 gold-glow">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>شارك بالمسابقة واحصل على الخصم</span>
+            </button>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section id="products-section" class="max-w-6xl mx-auto px-4 pb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-amber-400"></i>
+                    <span>المنتجات المشمولة بالمسابقة</span>
+                </h3>
+                <span class="text-xs sm:text-sm text-slate-400 font-semibold">3 عروض متاحة حالياً</span>
+            </div>
+
+            <!-- شبكة عرض المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- سيتم توليد البطاقات تلقائياً عبر JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="glass-card border-t border-slate-800/80 py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-slate-400 text-xs sm:text-sm">
+                <i class="fa-solid fa-location-dot text-amber-400 ml-1"></i>
+                الاستلام يتم مباشرة من داخل المحل عند إبراز لقطة الشاشة (Screenshot) لكود الخصم الفائز.
+            </p>
+            <p class="text-slate-500 text-xs mt-2">© 2026 جميع الحقوق محفوظة — متجر النخبة للإلكترونيات</p>
+        </div>
+    </footer>
+
+    <!-- نافذة المسابقة التفاعلية (Modal) -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card w-full max-w-lg rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden relative my-auto fade-in">
+            
+            <!-- زر الإغلاق -->
+            <button onclick="closeQuizModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition z-10" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- ترويسة النافذة بالمنتج المختار -->
+            <div class="bg-gradient-to-l from-blue-950/90 to-slate-900/90 border-b border-slate-800 p-5 flex items-center gap-4">
+                <img id="modal-product-img" src="" alt="" class="w-16 h-16 rounded-xl object-contain bg-slate-900/80 p-1.5 border border-slate-700/60 flex-shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">أنت تتنافس للحصول على خصم:</span>
+                    <h4 id="modal-product-name" class="text-base sm:text-lg font-extrabold text-white truncate">اسم المنتج</h4>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm mt-0.5">
+                        <span id="modal-product-old" class="text-slate-400 line-through">0 د.أ</span>
+                        <i class="fa-solid fa-arrow-left text-amber-400 text-[10px]"></i>
+                        <span id="modal-product-new" class="text-emerald-400 font-black">0 د.أ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى الأسئلة -->
+            <div id="quiz-body" class="p-5 sm:p-6">
+                <!-- شريط التقدم -->
+                <div class="mb-5">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-300 mb-2">
+                        <span id="question-counter">السؤال 1 من 5</span>
+                        <span id="question-category" class="text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20">التصنيف</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-blue-500 rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- نص السؤال -->
+                <div class="min-h-[110px] flex items-center justify-center text-center bg-slate-900/60 border border-slate-800 rounded-2xl p-5 mb-6">
+                    <p id="question-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+                </div>
+
+                <!-- أزرار صح / غلط -->
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <button id="btn-true" onclick="submitAnswer(true)" class="flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border-2 border-emerald-500/40 hover:border-emerald-400 text-emerald-300 font-extrabold text-lg transition transform active:scale-95">
+                        <i class="fa-solid fa-circle-check text-3xl"></i>
+                        <span>صح</span>
+                    </button>
+                    <button id="btn-false" onclick="submitAnswer(false)" class="flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border-2 border-rose-500/40 hover:border-rose-400 text-rose-300 font-extrabold text-lg transition transform active:scale-95">
+                        <i class="fa-solid fa-circle-xmark text-3xl"></i>
+                        <span>غلط</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة النتيجة (فوز / خسارة) -->
+            <div id="result-body" class="hidden p-6 text-center">
+                <!-- يتم تعبئتها ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة منبثقة لنسخ الكود -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-emerald-600 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+        <i class="fa-solid fa-check-double"></i>
+        <span>تم نسخ كود الخصم بنجاح!</span>
+    </div>
+
+    <script>
+        // بيانات المنتجات الثلاثة
+        const products = [
+            {
+                id: 'watch',
+                name: 'ساعة U20PLUS Series 10 (7+1)',
+                description: 'شاشة كبيرة عالية الوضوح، شحن لاسلكي، وتأتي مع 7 أحزمة إضافية أنيقة.',
+                oldPrice: 10,
+                newPrice: 6,
+                priceUnit: 'دنانير',
+                stock: 2,
+                stockText: '2 قطعة فقط',
+                image: 'watch.png',
+                fallback: 'https://placehold.co/600x450/0f172a/f59e0b?text=U20PLUS+Series+10',
+                codePrefix: 'WIN-U20',
+                badge: 'الأكثر طلباً'
+            },
+            {
+                id: 'tablet',
+                name: 'تاب أطفال Modio M66',
+                description: 'جهاز لوحي تعليمي وترفيهي للأطفال مع كفر حماية مقاوم للصدمات.',
+                oldPrice: 35,
+                newPrice: 30,
+                priceUnit: 'دينار',
+                stock: 1,
+                stockText: '1 قطعة فقط!',
+                image: 'tablet.png',
+                fallback: 'https://placehold.co/600x450/0f172a/3b82f6?text=Modio+M66+Kids+Tab',
+                codePrefix: 'WIN-M66',
+                badge: 'آخر قطعة'
+            },
+            {
+                id: 'headset',
+                name: 'سماعة Gaming G9000',
+                description: 'صوت ستيريو محيطي للألعاب مع مايكروفون عازل وإضاءة احترافية.',
+                oldPrice: 14,
+                newPrice: 9,
+                priceUnit: 'دنانير',
+                stock: 5,
+                stockText: '5 قطع متوفرة',
+                image: 'headset.png',
+                fallback: 'https://placehold.co/600x450/0f172a/ef4444?text=Gaming+G9000',
+                codePrefix: 'WIN-G90',
+                badge: 'عرض الجيمرز'
+            }
+        ];
+
+        // أسئلة المسابقة (صح أو غلط)
+        const questions = [
+            {
+                category: 'تراث أردني - المنسف',
+                text: 'يُعد "الجميد" هو المكون الأساسي لتحضير لبن المنسف الأردني.',
+                answer: true
+            },
+            {
+                category: 'كرة القدم',
+                text: 'يتكون فريق كرة القدم الواحد داخل الملعب من 11 لاعباً مع حارس المرمى.',
+                answer: true
+            },
+            {
+                category: 'تاريخ ولباس الأردن',
+                text: '"الشماغ الأحمر المهدّب" يُعد من أشهر رموز اللباس التراثي الأردني.',
+                answer: true
+            },
+            {
+                category: 'تاريخ وجغرافيا الأردن',
+                text: 'مدينة البتراء الوردية تقع في شمال الأردن.',
+                answer: false,
+                note: 'البتراء تقع في جنوب الأردن.'
+            },
+            {
+                category: 'تراث أردني - المنسف',
+                text: 'يُؤكل المنسف التقليدي بالخبز الشراك والأرز واللحم ويُصب عليه اللبن.',
+                answer: true
+            }
+        ];
+
+        // متغيرات حالة المسابقة
+        let selectedProduct = products[0];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let isAnswering = false;
+
+        // عرض المنتجات في الصفحة الرئيسية عند التحميل
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition duration-300 hover:-translate-y-1.5 hover:border-amber-500/40 group">
+                    <div>
+                        <!-- صورة المنتج -->
+                        <div class="relative bg-slate-900/80 p-5 flex items-center justify-center h-56 overflow-hidden border-b border-slate-800/80">
+                            <span class="absolute top-3 right-3 bg-amber-500 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full shadow-md z-10">
+                                ${product.badge}
+                            </span>
+                            <span class="absolute top-3 left-3 bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full z-10">
+                                متبقي: ${product.stockText}
+                            </span>
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}"
+                                onerror="this.onerror=null;this.src='${product.fallback}';"
+                                class="w-full h-full object-contain transition duration-500 group-hover:scale-105 drop-shadow-2xl"
+                            >
+                        </div>
+
+                        <!-- تفاصيل المنتج -->
+                        <div class="p-5">
+                            <h4 class="text-lg font-extrabold text-white mb-2">${product.name}</h4>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">${product.description}</p>
+
+                            <!-- السعر قبل وبعد -->
+                            <div class="flex items-end justify-between bg-slate-900/70 rounded-2xl p-3.5 border border-slate-800">
+                                <div>
+                                    <span class="block text-[11px] text-slate-400 font-semibold">السعر قبل العرض</span>
+                                    <span class="text-base text-slate-400 line-through font-bold">${product.oldPrice} ${product.priceUnit}</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="block text-[11px] text-amber-400 font-bold">سعر المسابقة</span>
+                                    <span class="text-2xl font-black text-emerald-400">${product.newPrice} <span class="text-sm font-bold">${product.priceUnit}</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- زر المشاركة للمنتج -->
+                    <div class="px-5 pb-5">
+                        <button 
+                            onclick="openQuizModal('${product.id}')"
+                            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-amber-500 hover:to-amber-600 hover:text-slate-950 text-white font-extrabold text-sm sm:text-base transition transform active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-play"></i>
+                            <span>شارك بالمسابقة واحصل على الخصم</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // التمرير السلس لقسم المنتجات
+        function scrollToProducts() {
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // فتح نافذة المسابقة لمنتج محدد
+        function openQuizModal(productId) {
+            selectedProduct = products.find(p => p.id === productId) || products[0];
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            isAnswering = false;
+
+            // تحديث بيانات المنتج في أعلى النافذة
+            const modalImg = document.getElementById('modal-product-img');
+            modalImg.src = selectedProduct.image;
+            modalImg.onerror = () => { modalImg.src = selectedProduct.fallback; };
+            document.getElementById('modal-product-name').textContent = selectedProduct.name;
+            document.getElementById('modal-product-old').textContent = `${selectedProduct.oldPrice} ${selectedProduct.priceUnit}`;
+            document.getElementById('modal-product-new').textContent = `${selectedProduct.newPrice} ${selectedProduct.priceUnit}`;
+
+            // إظهار قسم الأسئلة وإخفاء النتيجة
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('result-body').classList.add('hidden');
+
+            // إظهار النافذة
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            loadQuestion();
+        }
+
+        // إغلاق نافذة المسابقة
+        function closeQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // تحميل السؤال الحالي وتحديث شريط التقدم
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+
+            document.getElementById('question-counter').textContent = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('question-text').textContent = q.text;
+
+            // إعادة تعيين ألوان الأزرار
+            const btnTrue = document.getElementById('btn-true');
+            const btnFalse = document.getElementById('btn-false');
+            btnTrue.disabled = false;
+            btnFalse.disabled = false;
+            btnTrue.className = "flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border-2 border-emerald-500/40 hover:border-emerald-400 text-emerald-300 font-extrabold text-lg transition transform active:scale-95";
+            btnFalse.className = "flex flex-col items-center justify-center gap-2 py-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border-2 border-rose-500/40 hover:border-rose-400 text-rose-300 font-extrabold text-lg transition transform active:scale-95";
+        }
+
+        // التحقق من الإجابة والانتقال التلقائي للسؤال التالي
+        function submitAnswer(userAnswer) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            const q = questions[currentQuestionIndex];
+            const isCorrect = (userAnswer === q.answer);
+            const clickedBtn = document.getElementById(userAnswer ? 'btn-true' : 'btn-false');
+            document.getElementById('btn-true').disabled = true;
+            document.getElementById('btn-false').disabled = true;
+
+            if (isCorrect) {
+                correctCount++;
+                clickedBtn.classList.add('ring-4', 'ring-emerald-400', 'scale-105');
+            } else {
+                clickedBtn.classList.add('ring-4', 'ring-rose-500', 'opacity-80');
+            }
+
+            // انتقال تلقائي بعد 450 مللي ثانية
+            setTimeout(() => {
+                currentQuestionIndex++;
+                isAnswering = false;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 450);
+        }
+
+        // توليد كود خصم فريد للمنتج
+        function generateUniqueCode(prefix) {
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            return `${prefix}-${randomNum}`;
+        }
+
+        // نسخ الكود باستخدام الطريقة المتوافقة مع جميع المتصفحات وiFrame
+        function copyDiscountCode(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        // عرض النتيجة النهائية
+        function showResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultBody = document.getElementById('result-body');
+            resultBody.classList.remove('hidden');
+
+            if (correctCount >= 4) {
+                const winCode = generateUniqueCode(selectedProduct.codePrefix);
+                resultBody.innerHTML = `
+                    <div class="fade-in">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-slate-950 text-4xl shadow-xl mb-4">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-amber-400 mb-1">ألف مبروك! فزت بالخصم</h3>
+                        <p class="text-slate-300 text-sm mb-4">أجبت بشكل صحيح على <span class="text-emerald-400 font-extrabold">${correctCount} من ${questions.length}</span> أسئلة</p>
+
+                        <!-- بطاقة تفاصيل الجائزة -->
+                        <div class="bg-slate-900/80 border-2 border-dashed border-amber-500/50 rounded-2xl p-4 mb-5">
+                            <p class="text-xs text-slate-400 mb-1">كود الخصم الخاص بك:</p>
+                            <div class="flex items-center justify-center gap-2 mb-3">
+                                <span class="text-2xl sm:text-3xl font-black tracking-widest text-white font-mono">${winCode}</span>
+                                <button onclick="copyDiscountCode('${winCode}')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 transition" title="نسخ الكود">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="border-t border-slate-800 pt-3 text-sm">
+                                <p class="font-bold text-white">${selectedProduct.name}</p>
+                                <p class="text-emerald-400 font-black text-lg mt-0.5">السعر بعد الخصم: ${selectedProduct.newPrice} ${selectedProduct.priceUnit} فقط!</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 text-blue-200 text-xs sm:text-sm font-bold leading-relaxed mb-5">
+                            <i class="fa-solid fa-camera text-amber-400 ml-1"></i>
+                            مبروك! التقط صورة للشاشة وتعال استلم منتجك من المحل بالسعر المخفّض!
+                        </div>
+
+                        <button onclick="closeQuizModal()" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition">
+                            العودة للمتجر
+                        </button>
+                    </div>
+                `;
+            } else {
+                resultBody.innerHTML = `
+                    <div class="fade-in">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-rose-500/15 border-2 border-rose-500/40 flex items-center justify-center text-rose-400 text-4xl mb-4">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-2">حظاً أوفر في المحاولة القادمة!</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            أجبت على <span class="text-rose-400 font-extrabold">${correctCount} من ${questions.length}</span> أسئلة فقط.<br>
+                            تحتاج إلى <span class="text-amber-400 font-bold">4 إجابات صحيحة على الأقل</span> للحصول على كود الخصم.
+                        </p>
+                        <button onclick="openQuizModal('${selectedProduct.id}')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-base transition transform active:scale-95 mb-3 shadow-lg">
+                            <i class="fa-solid fa-redo ml-1"></i>
+                            إعادة المحاولة الآن
+                        </button>
+                        <button onclick="closeQuizModal()" class="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm font-bold transition">
+                            اختيار منتج آخر
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // إغلاق النافذة عند الضغط خارج البطاقة
+        document.getElementById('quiz-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'quiz-modal') {
+                closeQuizModal();
+            }
+        });
+
+        // تشغيل عرض المنتجات عند فتح الصفحة
+        renderProducts();
+    </script>
+</body>
+</html>
